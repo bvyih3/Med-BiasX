@@ -8,6 +8,7 @@ from torch.nn import functional as F
 import numpy as np
 from torch.autograd import Variable
 from tensorboardX import SummaryWriter
+from modules.med_bias_losses import ddc_loss, ecc_loss
 
 # writer_tsne = SummaryWriter('runs/tsne')
 
@@ -117,20 +118,9 @@ def train(model, m_model, optim, train_loader, loss_fn, tracker, writer, tb_coun
         if config.supcon:
             loss = loss + compute_supcon_loss(hidden_, gt)
 
-        kl1 = F.kl_div(F.log_softmax(a_logits, dim=-1), F.softmax(ce_logits, dim=-1), reduction='sum') # batchmean
-        kl2 = F.kl_div(F.log_softmax(a_logits, dim=-1), F.softmax(q_logits, dim=-1), reduction='sum')
-        # kl_loss = torch.exp(kl2 - kl1)
-        bias = torch.log(1 + kl1 / kl2)
-        direction = torch.exp(kl1 - kl2)
-        if kl1 > kl2:
-            direction = 0
-        kl_loss = direction + bias
-        loss += kl_loss
-
-        Ec_joint = torch.logsumexp(ce_logits, dim=1)
-        Ec_q = torch.logsumexp(q_logits, dim=1)
-        En = torch.pow(F.relu(args.m +Ec_joint - Ec_q), 2).mean()
-        loss += En
+        # Eq. (8) adds the two constraints to the base loss.
+        loss = loss + ecc_loss(ce_logits, q_logits, args.m)
+        loss = loss + ddc_loss(a_logits, ce_logits, q_logits)
         
         writer.add_scalars('data/losses', {
         }, tb_count)

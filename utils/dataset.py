@@ -1,5 +1,6 @@
 import os
 import json
+from types import SimpleNamespace
 import torch
 import random
 import h5py
@@ -186,6 +187,9 @@ def _load_margin(cache_path, name):
 class VQAFeatureDataset(Dataset):
     def __init__(self, name, dictionary, args):
         super(VQAFeatureDataset, self).__init__()
+        # main_arcface passes the dataset name for the UpDn feature loader.
+        if isinstance(args, str):
+            args = SimpleNamespace(dataset=args, base_model='UpDn')
         self.dataset = args.dataset
         self.args = args
         if self.dataset == 'vqace':
@@ -294,7 +298,7 @@ class VQAFeatureDataset(Dataset):
             entry['q_token'] = question
 
             answer = entry['answer']
-            labels = np.array(answer['labels'])
+            labels = np.array(answer['labels'], dtype=np.int64)
             scores = np.array(answer['scores'], dtype=np.float32)
             if len(labels):
                 labels = torch.from_numpy(labels)
