@@ -49,3 +49,5 @@ Set `DATASET` to a specfic dataset such as `slake`, `slake-cp`, `vqa-rad`, and `
 ## Errata
 
 - **Table 3 (SLAKE-BIAS):** The Open accuracy of the baseline should be **60.50%** instead of **64.80%**, consistent with the RMLVQA baseline in Table 1.
+
+These corrections do not affect the overall accuracy rankings or the main conclusions of our paper. We apologize for any confusion caused.
