@@ -48,6 +48,10 @@ Set `DATASET` to a specfic dataset such as `slake`, `slake-cp`, `vqa-rad`, and `
 
 ## Errata
 
-- **Table 3 (SLAKE-BIAS):** The Open accuracy of the baseline should be **60.50%** instead of **64.80%**, consistent with the RMLVQA baseline in Table 1.
+## Errata
+
+- **Table 2 (VQA-RAD):** The All/Open/Closed accuracies of Med-BiasX should be **67.41% / 50.84% / 78.31%** instead of 67.42% / 50.64% / 78.46%. The corresponding improvements should be **+0.67 / −0.56 / +1.84** percentage points. The overall improvement in Section 3.2 should also be corrected to **0.67** percentage points.
+- **Table 3 (SLAKE-BIAS):** The Open accuracy of the baseline should be **60.50%** instead of 64.80%, consistent with the RMLVQA baseline in Table 1.
+- **References:** UpDn in Tables 1 and 2 should cite **[1]** instead of [2]. The third author of Reference [23] should be **Fang, X.** instead of Zhou, C.
 
 These corrections do not affect the overall accuracy rankings or the main conclusions of our paper. We apologize for any confusion caused.
