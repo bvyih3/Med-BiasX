@@ -45,3 +45,7 @@ Set `DATASET` to a specfic dataset such as `slake`, `slake-cp`, `vqa-rad`, and `
 ```
     python main_arcface.py --name test-VQA --test
    ```
+
+## Errata
+
+- **Table 3 (SLAKE-BIAS):** The Open accuracy of the baseline should be **60.50%** instead of **64.80%**, consistent with the RMLVQA baseline in Table 1.
